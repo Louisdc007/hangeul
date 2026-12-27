@@ -29,6 +29,7 @@ nav small{display:block;font-weight:400;color:var(--mut)}
 canvas{width:100%;aspect-ratio:1;touch-action:none;border:2px dashed var(--line);border-radius:12px;box-sizing:border-box;cursor:crosshair}
 .sol{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:var(--card);border-radius:12px;font-size:clamp(3rem,18vw,6rem)}
 .dl{display:block;text-align:center;background:var(--btn);color:var(--btnfg);border-radius:10px;padding:12px;font-weight:700;text-decoration:none}
+canvas.wide{aspect-ratio:3/2;display:block}.pal{grid-template-columns:none}.pal button{padding:8px 2px;font-weight:700}.pal button:disabled{opacity:.4}.pal small{display:block;font-weight:400}.mot{text-align:center;font-size:2.2rem;margin:6px 0}.sol.wide{aspect-ratio:auto;font-size:4rem;padding:8px;margin-top:8px}
 </style></head><body><main>
 <h1>Le <span>hangeul</span> par paliers 한글</h1>
 <p id="intro">Une lettre est acquise après 3 bonnes réponses d’affilée. Toutes acquises : la phase suivante s’ouvre.</p>
@@ -123,11 +124,41 @@ const fb=el('div','','fb'),act=el('div','','ch');
 const ans=ok=>{ws[1]++;if(ok)ws[0]++;else bag.splice(Math.min(3,bag.length),0,w);words()};
 act.append(el('button','Écouter','',()=>say(k)),el('button','Révéler','',()=>{fb.innerHTML=`<b>${r}</b> : ${f}`;say(k);act.innerHTML='';act.append(el('button','Correct','ok',()=>ans(true)),el('button','Faux','ko',()=>ans(false)))}));
 V.append(fb,act,el('p',`Score : ${ws[0]} / ${ws[1]}`))}
+const WR=[
+['Voyelles (avec ㅇ muet devant)','아이,a-i,enfant;오이,o-i,concombre;우유,u-yu,lait;여우,yeo-u,renard;이유,i-yu,raison;여유,yeo-yu,temps libre ou marge;아우,a-u,petit frère ou petite sœur'],
+['Consonnes 1 à 7','나무,na-mu,arbre;나비,na-bi,papillon;다리,da-ri,jambe ou pont;바다,ba-da,mer;고기,go-gi,viande;머리,meo-ri,tête;소,so,vache;비,bi,pluie;구두,gu-du,chaussures;누나,nu-na,grande sœur (d’un garçon)'],
+['Consonnes 8 à 14','모자,mo-ja,chapeau;지도,ji-do,carte;커피,keo-pi,café;치마,chi-ma,jupe;포도,po-do,raisin;기차,gi-cha,train;하마,ha-ma,hippopotame;타조,ta-jo,autruche;코,ko,nez;우표,u-pyo,timbre'],
+['Finales','물,mul,eau;밥,bap,riz cuit;산,san,montagne;집,jip,maison;눈,nun,œil ou neige;달,dal,lune;곰,gom,ours;문,mun,porte;강,gang,rivière;한국,han-guk,Corée;서울,seo-ul,Séoul'],
+['Doubles et composées','토끼,to-kki,lapin;아빠,a-ppa,papa;오빠,o-ppa,grand frère (d’une fille);개,gae,chien;새,sae,oiseau;의자,ui-ja,chaise;사과,sa-gwa,pomme;돼지,dwae-ji,cochon;가게,ga-ge,magasin;시계,si-gye,montre;회사,hoe-sa,entreprise;뭐,mwo,quoi;귀,gwi,oreille;찌개,jji-gae,ragoût;쓰기,sseu-gi,écriture;딸기,ttal-gi,fraise']
+].map(([t,l])=>({t,i:l.split(';').map(x=>x.split(','))}));
+const WKEY='hangeul-ecrit-v1';let ok_={};try{ok_=JSON.parse(localStorage.getItem(WKEY))||{}}catch(e){}
+const nb=p=>WR[p].i.filter(w=>ok_[w[0]]).length,full=p=>nb(p)===WR[p].i.length;
+const top_=()=>{let n=0;while(n<4&&full(n))n++;return n};
+let wp=null,queue=[],msg='';
+function palier(p){wp=p;queue=[];msg='';writeWord()}
+function writeWord(){if(wp===null)wp=top_();const P_=WR[wp];
+if(!queue.length){queue=mix(P_.i.filter(w=>!ok_[w[0]]));if(!queue.length)queue=mix(P_.i)}
+const w=queue.shift(),[k,r,f]=w;V.innerHTML='';
+const pal=el('div','','tabs pal');WR.forEach((p,i)=>{const b=el('button',`${i+1}<small>${i>top_()?'🔒':nb(i)+'/'+p.i.length}</small>`,i===wp?'on':'',()=>palier(i));b.disabled=i>top_();b.setAttribute('aria-label',p.t);pal.append(b)});
+V.append(pal,el('h2',`Palier ${wp+1} · ${P_.t}`));if(msg){V.append(el('p',msg));msg=''}
+V.append(el('p','Écris ce mot en hangeul :'),el('div',r,'mot'),el('button','🔊 Écouter','go',()=>say(k)));
+const cv=el('canvas','','wide');cv.width=600;cv.height=400;cv.style.marginTop='8px';cv.setAttribute('aria-label','Zone de dessin');
+const x=cv.getContext('2d');let down=false;
+const pos=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)*600/b.width,(e.clientY-b.top)*400/b.height]};
+cv.onpointerdown=e=>{down=true;cv.setPointerCapture(e.pointerId);x.strokeStyle=getComputedStyle(document.body).color;x.lineWidth=12;x.lineCap=x.lineJoin='round';const p=pos(e);x.beginPath();x.moveTo(...p);x.lineTo(...p);x.stroke()};
+cv.onpointermove=e=>{if(!down)return;x.lineTo(...pos(e));x.stroke()};
+cv.onpointerup=cv.onpointercancel=()=>down=false;
+const sol=el('div','','sol wide'),fb=el('div','','fb'),act=el('div','','ch');sol.style.display='none';
+const ans=good=>{if(good){const was=full(wp);ok_[k]=1;try{localStorage.setItem(WKEY,JSON.stringify(ok_))}catch(e){}
+if(!was&&full(wp)){queue=[];if(wp<4){msg=`Palier ${wp+1} réussi, voici le palier ${wp+2}.`;wp++}else msg='Tous les paliers sont réussis.'}}
+else queue.splice(Math.min(2,queue.length),0,w);writeWord()};
+act.append(el('button','Effacer','',()=>x.clearRect(0,0,600,400)),el('button','Révéler','',()=>{sol.style.display='';sol.textContent=k;fb.innerHTML=`<b>${k}</b> = ${f}`;act.innerHTML='';act.append(el('button','Correct','ok',()=>ans(true)),el('button','Faux','ko',()=>ans(false)))}));
+V.append(cv,sol,fb,act)}
 function tabs(id,list,on){const t=$(id);t.innerHTML='';list.forEach(([label,key,fn])=>t.append(el('button',label,key===on?'on':'',fn)))}
 function mode(m){clearTimeout(timer);const d=m==='dessin';
 tabs('modes',[['Lecture','lecture',()=>mode('lecture')],['Dessin','dessin',()=>mode('dessin')],['Mots','mots',()=>mode('mots')],['Fiche','fiche',()=>mode('fiche')]],m);$('intro').style.display=m==='lecture'?'':'none';
 const r=m==='lecture';$('nav').style.display=r?'':'none';$('foot').style.display=r?'':'none';$('levels').style.display=d?'':'none';
 if(d)setLevel(level);else if(r)lesson(cur);else if(m==='mots')words();else fiche()}
-function setLevel(l){level=l;prev='';tabs('levels',[['Niveau 1 : lettres','lettre',()=>setLevel('lettre')],['Niveau 2 : syllabes','syllabe',()=>setLevel('syllabe')]],l);next()}
+function setLevel(l){level=l;prev='';tabs('levels',[['Niveau 1 : lettres','lettre',()=>setLevel('lettre')],['Niveau 2 : syllabes','syllabe',()=>setLevel('syllabe')],['Niveau 3 : mots','mots',()=>setLevel('mots')]],l);if(l==='mots')writeWord();else next()}
 if(S.u>4)S.u=4;foot();mode('lecture');
 </script></body></html>
