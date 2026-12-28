@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hangeul">
 <title>Hangeul par paliers</title>
-<meta name="description" content="Apprendre l’alphabet coréen (hangeul) : leçons par paliers, dessin, lecture de mots et phrases de politesse.">
+<meta name="description" content="Apprendre l’alphabet coréen (hangeul) : leçons par paliers, cours de coréen, dessin, lecture de mots et phrases de politesse.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>한</text></svg>">
 <style>
 :root{--bg:#fff;--fg:#17213f;--mut:#5d6785;--card:#eef2fb;--line:#d5dae8;--red:#c93520;--teal:#12806a;--btn:#17213f;--btnfg:#fff}
@@ -29,7 +30,54 @@ nav small{display:block;font-weight:400;color:var(--mut)}
 canvas{width:100%;aspect-ratio:1;touch-action:none;border:2px dashed var(--line);border-radius:12px;box-sizing:border-box;cursor:crosshair}
 .sol{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:var(--card);border-radius:12px;font-size:clamp(3rem,18vw,6rem)}
 .dl{display:block;text-align:center;background:var(--btn);color:var(--btnfg);border-radius:10px;padding:12px;font-weight:700;text-decoration:none}
-canvas.wide{aspect-ratio:3/2;display:block}.pal{grid-template-columns:none}.pal button{padding:8px 2px;font-weight:700}.pal button:disabled{opacity:.4}.pal small{display:block;font-weight:400}.mot{text-align:center;font-size:2.2rem;margin:6px 0}.sol.wide{aspect-ratio:auto;font-size:4rem;padding:8px;margin-top:8px}
+canvas.wide{aspect-ratio:3/2;display:block}.pal{grid-template-columns:none;grid-auto-columns:minmax(0,1fr)}.pal button{padding:8px 2px;font-weight:700}.pal button:disabled{opacity:.4}.pal small{display:block;font-weight:400}.mot{text-align:center;font-size:2.2rem;margin:6px 0}.sol.wide{aspect-ratio:auto;font-size:4rem;padding:8px;margin-top:8px}
+</style><style>
+:root{--card:rgba(255,255,255,.58);--line:rgba(255,255,255,.85);--glass:rgba(255,255,255,.45);--rim:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.35),0 6px 20px rgba(30,40,90,.14);--btn:#0066d6;--btnfg:#fff;--bg:#eef1f8}
+@media(prefers-color-scheme:dark){:root{--card:rgba(255,255,255,.09);--line:rgba(255,255,255,.16);--glass:rgba(40,44,70,.5);--rim:inset 0 1px 1px rgba(255,255,255,.22),inset 0 -1px 1px rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.4);--btn:#0a7cff;--btnfg:#fff;--bg:#0b0e1c}}
+html{background:var(--bg)}
+body{background:transparent;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;min-height:100vh}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;background:radial-gradient(40% 30% at 12% 12%,rgba(64,120,255,.45),transparent 70%),radial-gradient(45% 32% at 92% 28%,rgba(255,92,120,.36),transparent 70%),radial-gradient(50% 35% at 20% 72%,rgba(20,200,180,.36),transparent 70%),radial-gradient(45% 30% at 85% 92%,rgba(150,90,255,.38),transparent 70%),var(--bg)}
+main{padding:calc(16px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))}
+h1{font-size:clamp(1.35rem,6.4vw,2rem);font-weight:800;letter-spacing:-.02em}h2{letter-spacing:-.01em}
+button,.dl,.sol,canvas{border-radius:20px}
+button{border:1px solid var(--line);box-shadow:var(--rim);transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+button:active:not(:disabled){transform:scale(.95)}
+.go,.dl{border-radius:99px;background:var(--btn);color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 8px 20px rgba(0,102,214,.3)}
+.lnk{box-shadow:none;border:0}
+.tabs,nav{background:var(--glass);border:1px solid var(--line);box-shadow:var(--rim);border-radius:99px;padding:4px;gap:2px;-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+.tabs button,nav button{background:transparent;border:1px solid transparent;box-shadow:none;border-radius:99px;line-height:1.2}
+.tabs button.on,nav button.on{background:var(--card);color:var(--fg);border:1px solid var(--line);box-shadow:var(--rim)}
+#modes{position:fixed;z-index:10;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(420px,calc(100% - 28px));box-sizing:border-box;margin:0;padding:6px}
+#modes button{font-size:.72rem;font-weight:600;padding:6px 0}
+#modes button::before{display:block;font-size:1.35rem;line-height:1.3}
+main{word-break:keep-all;overflow-wrap:break-word}
+#modes button:nth-child(1)::before{content:"가"}#modes button:nth-child(2)::before{content:"한"}#modes button:nth-child(3)::before{content:"✎"}#modes button:nth-child(4)::before{content:"말"}#modes button:nth-child(5)::before{content:"☰"}
+.les{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;margin:8px 0;padding:12px 16px 12px 12px}
+.les:disabled{opacity:.5}.les .n{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;background:var(--btn);color:#fff}
+.les.fini .n{background:#0f8f6e}.les:disabled .n{background:var(--mut)}.les b,.les small{display:block}.les small{color:var(--mut)}
+.top{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center}.top button{width:44px;height:44px;padding:0;border-radius:50%}
+.regle{background:var(--card);border:1px solid var(--line);box-shadow:var(--rim);border-radius:20px;padding:14px 16px;margin:10px 0}.regle p{color:var(--fg);margin:6px 0}.regle h3{margin:0;font-size:1.05rem}
+.ko{word-break:keep-all}.cours .q{font-size:clamp(1.9rem,9vw,3rem);margin:18px 0 8px;min-height:0;line-height:1.3}.cours .q.fr{font-size:1.6rem;font-weight:700}
+.aide{text-align:center;min-height:2.6em;color:var(--red);font-weight:700}.aide .lnk{font-weight:400}
+.cours .ch.une{grid-template-columns:1fr}.cours .ch button{font-size:1.15rem;min-height:56px;word-break:keep-all}.cours .ch button.sel{outline:3px solid var(--btn)}.cours .ch button.vu{opacity:.35}
+.zone,.mots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:56px;padding:8px 0}.zone{border-bottom:2px dashed var(--mut);margin-bottom:12px}.zone button,.mots button{font-size:1.3rem;padding:8px 16px;min-height:46px}
+.sheet{position:fixed;z-index:11;left:0;right:0;bottom:0;padding:14px 18px calc(16px + env(safe-area-inset-bottom));background:var(--bg);border-top:4px solid #0f8f6e;border-radius:24px 24px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+.sheet.non{border-color:#d93a2b}.sheet>div{max-width:620px;margin:auto}.sheet p{margin:2px 0;color:var(--fg)}
+.cours{padding-bottom:110px}.bulle{background:var(--card);border:1px solid var(--line);border-radius:22px 22px 22px 6px;padding:14px 18px;font-size:1.5rem;margin:14px 20% 4px 0;box-shadow:var(--rim)}
+.cours .ch{margin-top:14px}.bulle{margin-bottom:12px}
+.aussi{background:rgba(255,176,32,.2);border-radius:14px;padding:10px 14px;margin:6px 0 12px;color:var(--fg);font-size:.92rem}.aussi>b:first-child{display:block;font-size:.78rem;opacity:.8}
+.saisie{width:100%;box-sizing:border-box;font:inherit;font-size:1.6rem;text-align:center;padding:12px;margin-top:12px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--fg);box-shadow:var(--rim)}.saisie.ok{border:2px solid #0f8f6e}.saisie.ko{border:2px solid #d93a2b}
+details{color:var(--mut)}summary{cursor:pointer;padding:8px 0}
+.memo{background:rgba(80,140,255,.16);border-radius:14px;padding:10px 14px;margin:6px 0;color:var(--fg);font-size:.95rem}.memo>b:first-child{display:block;font-size:.8rem;opacity:.85}
+.emo{text-align:center;font-size:3.6rem;line-height:1.2;margin-top:6px}.phr .em{float:right;font-size:1.7rem}
+#modes button.on{color:var(--btn)}
+canvas{background:var(--card);border:1px solid var(--line);box-shadow:var(--rim)}
+.sol{border:1px solid var(--line);box-shadow:var(--rim)}
+.ch .ok{background:#0f8f6e;color:#fff}.ch .ko{background:#d93a2b;color:#fff}
+.bar{background:var(--card);box-shadow:var(--rim)}
+.ch button{scroll-margin-bottom:110px}.sol.wide{font-size:3.2rem;padding:2px}
+@media(prefers-reduced-transparency:reduce){.tabs,nav{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
 </style></head><body><main>
 <h1>Le <span>hangeul</span> par paliers 한글</h1>
 <p id="intro">Une lettre est acquise après 3 bonnes réponses d’affilée. Toutes acquises : la phase suivante s’ouvre.</p>
@@ -53,7 +101,7 @@ const $=id=>document.getElementById(id),V=$('view');
 const st=x=>S.s[x.k]||0,done=p=>PH[p].i.filter(x=>st(x)>=3).length;
 const pick=a=>a[Math.random()*a.length|0],mix=a=>a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
 let cur=Math.min(S.c,S.u,4),last=null,timer;
-function say(k){try{const u=new SpeechSynthesisUtterance(SAY[k]||k);u.lang='ko-KR';u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function say(k,v=.8){try{const u=new SpeechSynthesisUtterance(SAY[k]||k);u.lang='ko-KR';u.rate=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function el(tag,html,cls,fn){const e=document.createElement(tag);e.innerHTML=html;if(cls)e.className=cls;if(fn)e.onclick=fn;return e}
 function nav(){const n=$('nav');n.innerHTML='';PH.forEach((p,i)=>{const b=el('button',`${i+1}<small>${i>S.u?'🔒':done(i)+'/'+p.i.length}</small>`,i==cur?'on':'',()=>lesson(i));b.disabled=i>S.u;b.setAttribute('aria-label',p.t);n.append(b)})}
 function head(){const p=PH[cur];V.innerHTML=`<h2>Phase ${cur+1} · ${p.t}</h2><div class="bar"><i style="width:${100*done(cur)/p.i.length}%"></i></div>`}
@@ -81,7 +129,7 @@ function win(){timer=setTimeout(()=>{nav();head();
 if(cur<4){const n=cur+1;V.append(el('p',`Phase ${cur+1} maîtrisée. La phase ${n+1} « ${PH[n].t} » est ouverte.`),el('button','Passer à la phase '+(n+1),'go',()=>lesson(n)))}
 else V.append(el('p','Les 5 phases sont maîtrisées : tu sais lire le hangeul. Reviens réviser pour ne pas oublier.'));
 V.append(el('button','Revoir la leçon','lnk',()=>lesson(cur)))},900)}
-function foot(){const f=$('foot');f.innerHTML='';f.append(el('button','Recommencer à zéro','lnk',()=>{f.innerHTML='';f.append(el('p','Effacer toute la progression ?'),el('button','Oui, effacer','',()=>{S={s:{},u:0,c:0};save();foot();lesson(0)}),' ',el('button','Annuler','',foot))}))}
+function foot(){const f=$('foot');f.innerHTML='';f.append(el('button','Recommencer à zéro','lnk',()=>{f.innerHTML='';f.append(el('p','Effacer toute la progression (lecture, écriture et cours) ?'),el('button','Oui, effacer','',()=>{S={s:{},u:0,c:0};cur=0;save();ok_={};wp=null;queue=[];C=vide();try{localStorage.removeItem(WKEY);localStorage.removeItem(CKEY)}catch(e){}foot();lesson(0)}),' ',el('button','Annuler','',foot))}))}
 // Mode dessin
 const VOW='ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ',INI='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',FIN={ㄱ:1,ㄴ:4,ㄹ:8,ㅁ:16,ㅂ:17,ㅇ:21},FR={ㄱ:'k',ㄴ:'n',ㄹ:'l',ㅁ:'m',ㅂ:'p',ㅇ:'ng'};
 let level='lettre',prev='',missed={lettre:[],syllabe:[]},score=[0,0];
@@ -110,7 +158,7 @@ const act=el('div','','ch');
 const answer=ok=>{score[1]++;if(ok)score[0]++;else missed[level].push(q);next()};
 act.append(el('button','Effacer','',()=>x.clearRect(0,0,600,600)),el('button','Révéler','',()=>{
 sol.textContent=q.k;say(q.k);V.querySelector('.fb').innerHTML=`<b>${q.k}</b> = <b>${q.r}</b>`+(q.h?` (${q.h})`:'');
-act.innerHTML='';act.append(el('button','Correct','ok',()=>answer(true)),el('button','Faux','ko',()=>answer(false)))}));
+act.innerHTML='';act.append(el('button','Correct','ok',()=>answer(true)),el('button','Faux','ko',()=>answer(false)));act.lastChild.scrollIntoView({block:'nearest'})}));
 V.append(box,el('div','','fb'),act,el('p',`Score : ${score[0]} / ${score[1]}`))}
 const INFO=['Le hangeul a été créé au XVe siècle sous le roi Sejong et publié en 1446.','Les lettres se regroupent en blocs : un bloc = une syllabe (한 = ㅎ + ㅏ + ㄴ).','Le coréen s’écrit avec des espaces entre les groupes de mots, sans majuscules.','L’ordre habituel est sujet, complément, verbe : le verbe vient à la fin.','La politesse change la fin des phrases. Les formes en -요 sont polies et courantes, celles en -니다 plus formelles.','On salue en inclinant légèrement la tête, et on donne ou reçoit un objet à deux mains, surtout avec une personne plus âgée.'];
 const PHR={'Saluer':'안녕하세요|annyeonghaseyo|Bonjour;안녕히 가세요|annyeonghi gaseyo|Au revoir (à celui qui part);안녕히 계세요|annyeonghi gyeseyo|Au revoir (à celui qui reste);만나서 반갑습니다|mannaseo bangapseumnida|Enchanté;저는 학생이에요|jeoneun haksaeng-ieyo|Je suis étudiant(e)','Remercier et s’excuser':'감사합니다|gamsahamnida|Merci (formel);고마워요|gomawoyo|Merci (moins formel);죄송합니다|joesonghamnida|Désolé;실례합니다|sillyehamnida|Excusez-moi (de vous déranger);괜찮아요|gwaenchanayo|Ça va, ce n’est pas grave','Au quotidien':'네|ne|Oui;아니요|aniyo|Non;저기요|jeogiyo|S’il vous plaît ! (pour appeler);물 주세요|mul juseyo|De l’eau, s’il vous plaît;얼마예요?|eolmayeyo|C’est combien ?;화장실 어디예요?|hwajangsil eodiyeyo|Où sont les toilettes ?;영어 하세요?|yeongeo haseyo|Parlez-vous anglais ?;잘 모르겠어요|jal moreugesseoyo|Je ne sais pas bien','À table':'잘 먹겠습니다|jal meokgetseumnida|Avant de manger;잘 먹었습니다|jal meogeotseumnida|Après le repas'};
@@ -119,17 +167,18 @@ for(const[t,l]of Object.entries(PHR)){V.append(el('h2',t));l.split(';').forEach(
 const WORDS='아이,ai,enfant;오이,oi,concombre;우유,uyu,lait;나무,namu,arbre;모자,moja,chapeau;다리,dari,jambe ou pont;바다,bada,mer;고기,gogi,viande;지도,jido,carte;커피,keopi,café;김치,gimchi,kimchi;물,mul,eau;밥,bap,riz cuit;한국,hanguk,Corée;서울,seoul,Séoul;부산,busan,Busan;대구,daegu,Daegu;사랑,sarang,amour;학생,haksaeng,étudiant;학교,hakgyo,école;친구,chingu,ami;가족,gajok,famille;시장,sijang,marché;버스,beoseu,bus;지하철,jihacheol,métro;식당,sikdang,restaurant;도서관,doseogwan,bibliothèque;컴퓨터,keompyuteo,ordinateur'.split(';').map(x=>x.split(','));
 let bag=[],ws=[0,0],prevW;
 function words(){if(!bag.length)bag=mix(WORDS);if(bag.length>1&&bag[0]===prevW)bag.push(bag.shift());const w=bag.shift();prevW=w;const[k,r,f]=w;
-V.innerHTML='';V.append(el('h2','Lire des mots'),el('p','Lis le mot à voix haute, puis vérifie. Les mots ratés reviennent.'),el('div',k,'q'));
+V.innerHTML='';V.append(el('h2','Bonus : lire des mots'),el('p','Lis le mot à voix haute, puis vérifie. Les mots ratés reviennent.'),el('div',k,'q'));
 const fb=el('div','','fb'),act=el('div','','ch');
 const ans=ok=>{ws[1]++;if(ok)ws[0]++;else bag.splice(Math.min(3,bag.length),0,w);words()};
-act.append(el('button','Écouter','',()=>say(k)),el('button','Révéler','',()=>{fb.innerHTML=`<b>${r}</b> : ${f}`;say(k);act.innerHTML='';act.append(el('button','Correct','ok',()=>ans(true)),el('button','Faux','ko',()=>ans(false)))}));
+act.append(el('button','Écouter','',()=>say(k)),el('button','Révéler','',()=>{fb.innerHTML=`<b>${r}</b> : ${f}`;say(k);act.innerHTML='';act.append(el('button','Correct','ok',()=>ans(true)),el('button','Faux','ko',()=>ans(false)));act.lastChild.scrollIntoView({block:'nearest'})}));
 V.append(fb,act,el('p',`Score : ${ws[0]} / ${ws[1]}`))}
 const WR=[
 ['Voyelles (avec ㅇ muet devant)','아이,a-i,enfant;오이,o-i,concombre;우유,u-yu,lait;여우,yeo-u,renard;이유,i-yu,raison;여유,yeo-yu,temps libre ou marge;아우,a-u,petit frère ou petite sœur'],
 ['Consonnes 1 à 7','나무,na-mu,arbre;나비,na-bi,papillon;다리,da-ri,jambe ou pont;바다,ba-da,mer;고기,go-gi,viande;머리,meo-ri,tête;소,so,vache;비,bi,pluie;구두,gu-du,chaussures;누나,nu-na,grande sœur (d’un garçon)'],
 ['Consonnes 8 à 14','모자,mo-ja,chapeau;지도,ji-do,carte;커피,keo-pi,café;치마,chi-ma,jupe;포도,po-do,raisin;기차,gi-cha,train;하마,ha-ma,hippopotame;타조,ta-jo,autruche;코,ko,nez;우표,u-pyo,timbre'],
 ['Finales','물,mul,eau;밥,bap,riz cuit;산,san,montagne;집,jip,maison;눈,nun,œil ou neige;달,dal,lune;곰,gom,ours;문,mun,porte;강,gang,rivière;한국,han-guk,Corée;서울,seo-ul,Séoul'],
-['Doubles et composées','토끼,to-kki,lapin;아빠,a-ppa,papa;오빠,o-ppa,grand frère (d’une fille);개,gae,chien;새,sae,oiseau;의자,ui-ja,chaise;사과,sa-gwa,pomme;돼지,dwae-ji,cochon;가게,ga-ge,magasin;시계,si-gye,montre;회사,hoe-sa,entreprise;뭐,mwo,quoi;귀,gwi,oreille;찌개,jji-gae,ragoût;쓰기,sseu-gi,écriture;딸기,ttal-gi,fraise']
+['Doubles et composées','토끼,to-kki,lapin;아빠,a-ppa,papa;오빠,o-ppa,grand frère (d’une fille);개,gae,chien;새,sae,oiseau;의자,ui-ja,chaise;사과,sa-gwa,pomme;돼지,dwae-ji,cochon;가게,ga-ge,magasin;시계,si-gye,montre;회사,hoe-sa,entreprise;뭐,mwo,quoi;귀,gwi,oreille;찌개,jji-gae,ragoût;쓰기,sseu-gi,écriture;딸기,ttal-gi,fraise'],
+['Mots utiles sur place','화장실,hwa-jang-sil,toilettes;지하철,ji-ha-cheol,métro;기차역,gi-cha-yeok,gare;공항,gong-hang,aéroport;입구,ip-gu,entrée;출구,chul-gu,sortie;편의점,pyeon-ui-jeom,supérette;식당,sik-dang,restaurant;계산서,gye-san-seo,addition;영수증,yeong-su-jeung,reçu;현금,hyeon-geum,espèces;신용카드,sin-yong-ka-deu,carte bancaire;교통카드,gyo-tong-ka-deu,carte de transport;은행,eun-haeng,banque;병원,byeong-won,hôpital;약국,yak-guk,pharmacie;경찰서,gyeong-chal-seo,commissariat;대사관,dae-sa-gwan,ambassade;휴대폰,hyu-dae-pon,téléphone portable;충전기,chung-jeon-gi,chargeur;와이파이,wa-i-pa-i,Wi-Fi;비밀번호,bi-mil-beon-ho,mot de passe;대학교,dae-hak-gyo,université;기숙사,gi-suk-sa,résidence universitaire;외국인,oe-guk-in,étranger (personne);프랑스,peu-rang-seu,France']
 ].map(([t,l])=>({t,i:l.split(';').map(x=>x.split(','))}));
 const WKEY='hangeul-ecrit-v1';let ok_={};try{ok_=JSON.parse(localStorage.getItem(WKEY))||{}}catch(e){}
 const nb=p=>WR[p].i.filter(w=>ok_[w[0]]).length,full=p=>nb(p)===WR[p].i.length;
@@ -139,26 +188,353 @@ function palier(p){wp=p;queue=[];msg='';writeWord()}
 function writeWord(){if(wp===null)wp=top_();const P_=WR[wp];
 if(!queue.length){queue=mix(P_.i.filter(w=>!ok_[w[0]]));if(!queue.length)queue=mix(P_.i)}
 const w=queue.shift(),[k,r,f]=w;V.innerHTML='';
-const pal=el('div','','tabs pal');WR.forEach((p,i)=>{const b=el('button',`${i+1}<small>${i>top_()?'🔒':nb(i)+'/'+p.i.length}</small>`,i===wp?'on':'',()=>palier(i));b.disabled=i>top_();b.setAttribute('aria-label',p.t);pal.append(b)});
+const pal=el('div','','tabs pal');WR.forEach((p,i)=>{const b=el('button',`${i+1}<small>${i>top_()&&i<5?'🔒':nb(i)+'/'+p.i.length}</small>`,i===wp?'on':'',()=>palier(i));b.disabled=i>top_()&&i<5;b.setAttribute('aria-label',p.t);pal.append(b)});
 V.append(pal,el('h2',`Palier ${wp+1} · ${P_.t}`));if(msg){V.append(el('p',msg));msg=''}
 V.append(el('p','Écris ce mot en hangeul :'),el('div',r,'mot'),el('button','🔊 Écouter','go',()=>say(k)));
 const cv=el('canvas','','wide');cv.width=600;cv.height=400;cv.style.marginTop='8px';cv.setAttribute('aria-label','Zone de dessin');
 const x=cv.getContext('2d');let down=false;
 const pos=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)*600/b.width,(e.clientY-b.top)*400/b.height]};
-cv.onpointerdown=e=>{down=true;cv.setPointerCapture(e.pointerId);x.strokeStyle=getComputedStyle(document.body).color;x.lineWidth=12;x.lineCap=x.lineJoin='round';const p=pos(e);x.beginPath();x.moveTo(...p);x.lineTo(...p);x.stroke()};
+cv.onpointerdown=e=>{down=true;cv.setPointerCapture(e.pointerId);x.strokeStyle=getComputedStyle(document.body).color;x.lineWidth=k.length>2?9:12;x.lineCap=x.lineJoin='round';const p=pos(e);x.beginPath();x.moveTo(...p);x.lineTo(...p);x.stroke()};
 cv.onpointermove=e=>{if(!down)return;x.lineTo(...pos(e));x.stroke()};
 cv.onpointerup=cv.onpointercancel=()=>down=false;
 const sol=el('div','','sol wide'),fb=el('div','','fb'),act=el('div','','ch');sol.style.display='none';
 const ans=good=>{if(good){const was=full(wp);ok_[k]=1;try{localStorage.setItem(WKEY,JSON.stringify(ok_))}catch(e){}
-if(!was&&full(wp)){queue=[];if(wp<4){msg=`Palier ${wp+1} réussi, voici le palier ${wp+2}.`;wp++}else msg='Tous les paliers sont réussis.'}}
+if(!was&&full(wp)){queue=[];if(wp<5){msg=`Palier ${wp+1} réussi, voici le palier ${wp+2}.`;wp++}else msg='Tous les paliers sont réussis.'}}
 else queue.splice(Math.min(2,queue.length),0,w);writeWord()};
-act.append(el('button','Effacer','',()=>x.clearRect(0,0,600,400)),el('button','Révéler','',()=>{sol.style.display='';sol.textContent=k;fb.innerHTML=`<b>${k}</b> = ${f}`;act.innerHTML='';act.append(el('button','Correct','ok',()=>ans(true)),el('button','Faux','ko',()=>ans(false)))}));
+act.append(el('button','Effacer','',()=>x.clearRect(0,0,600,400)),el('button','Révéler','',()=>{sol.style.display='';sol.textContent=k;fb.innerHTML=`<b>${k}</b> = ${f}`;act.innerHTML='';act.append(el('button','Correct','ok',()=>ans(true)),el('button','Faux','ko',()=>ans(false)));act.lastChild.scrollIntoView({block:'nearest'})}));
 V.append(cv,sol,fb,act)}
+// Section Apprendre : cours, exercices et répétition espacée
+// Dans les phrases, « + » sépare un mot de sa terminaison (저+는) pour l’exercice de construction.
+// Règles : at = place dans la leçon, x = texte, e = exemples, n = autres formes à connaître, q = exercice à compléter.
+const COURS=[
+{t:'Se présenter',d:'Saluer, dire d’où tu viens et donner ton prénom.',l:[
+ {s:['Bonjour, merci','Au revoir, pardon'],cut:4,t:'Saluer',w:'안녕하세요|annyeonghaseyo|Bonjour;네|ne|Oui;아니요|aniyo|Non;감사합니다|gamsahamnida|Merci;안녕히 가세요|annyeonghi gaseyo|Au revoir (à celui qui part);안녕히 계세요|annyeonghi gyeseyo|Au revoir (à celui qui reste);죄송합니다|joesonghamnida|Pardon, désolé(e)',
+  p:'만나서 반가워요|mannaseo bangawoyo|Enchanté(e)',
+  g:[{at:0,t:'La fin -요 rend la phrase polie',x:['En coréen, la fin du verbe montre le respect. La fin <b>-요</b> est polie et convient à presque tout ton voyage : c’est celle de ces cours.'],e:['안녕하세요'],n:'<b>-ㅂ니다</b> ou <b>-습니다</b> : plus formel (annonces, hôtels, 감사합니다). Sans -요 : langage familier, seulement entre amis proches.'},
+     {at:2,t:'👂 Deux « o » différents',x:['<b>ㅗ</b> : lèvres rondes et avancées, comme « mot ».','<b>ㅓ</b> : bouche ouverte, mâchoire basse, comme « port ». C’est celui de 안<b>녕</b> (yeo) et de 저.','Exagère les lèvres : la différence se voit autant qu’elle s’entend.'],so:'o'},
+     {at:4,t:'Deux façons de dire au revoir',x:['À quelqu’un qui <b>part</b> : 안녕히 <b>가</b>세요.','À quelqu’un qui <b>reste</b> : 안녕히 <b>계</b>세요. C’est ce que tu dis en sortant d’un magasin.'],e:['안녕히 가세요','안녕히 계세요'],q:'bye'}]},
+ {s:['Je suis… Les mots','Je suis… Les phrases'],t:'Je suis…',w:'저|jeo|Moi, je (poli);학생|haksaeng|Étudiant(e);관광객|gwangwanggaek|Touriste;사람|saram|Personne;프랑스 사람|peurangseu saram|Français(e);한국 사람|hanguk saram|Coréen(ne)',
+  p:'저+는 관광객+이에요|jeoneun gwangwanggaek-ieyo|Je suis touriste;저+는 레아+예요|jeoneun rea-yeyo|Je suis Léa;저+는 프랑스 사람+이에요|jeoneun peurangseu saram-ieyo|Je suis français(e)',
+  g:[{at:2,t:'« Être » : 이에요 ou 예요',x:['On colle « être » à la fin du nom.','Le nom finit par une <b>consonne</b> : 학생<b>이에요</b>.','Le nom finit par une <b>voyelle</b> : 친구<b>예요</b> (ami).','Pas d’article : 학생 veut dire « étudiant », « un étudiant » ou « l’étudiant ».'],n:'<b>입니다</b> : le même « être », plus formel (hôtel, annonces, présentations), identique après consonne et voyelle. <b>이야 / 야</b> : entre amis proches.',q:'cop'},
+     {at:6,t:'은 / 는 : de qui on parle',x:['Cette particule suit la personne ou la chose dont on parle. 저<b>는</b> veut dire « quant à moi ».','Après une <b>consonne</b> : <b>은</b>. Après une <b>voyelle</b> : <b>는</b>.','Le verbe vient toujours à la fin : moi + touriste + être.'],n:'À l’oral, 저는 devient souvent <b>전</b>, et on l’oublie quand c’est évident : 관광객이에요 suffit. Il existe aussi 이 / 가, que tu verras au cours 2.',q:'top'}]},
+ {t:'Mon prénom',w:'이름|ireum|Nom, prénom;제|je|Mon, ma, mes (poli);친구|chingu|Ami(e);처음|cheo-eum|Première fois',
+  p:'제 이름+은 레아+예요|je ireumeun rea-yeyo|Je m’appelle Léa;제 이름+은 민준+이에요|je ireumeun minjun-ieyo|Je m’appelle Minjun;제 친구+예요|je chingu-yeyo|C’est mon ami(e);한국+은 처음+이에요|hangugeun cheo-eum-ieyo|C’est ma première fois en Corée',
+  g:[{at:0,t:'👂 ㅡ : le son qui n’existe pas en français',x:['Dis « ou », puis étire les lèvres comme pour sourire, sans bouger la langue : c’est <b>ㅡ</b>, comme dans 이<b>름</b>.','<b>ㅜ</b>, lui, garde les lèvres rondes, comme « fou ».'],so:'eu'},
+     {at:2,t:'제 se place devant le nom',x:['<b>제</b> 이름 = mon prénom. <b>제</b> 친구 = mon ami(e). Le mot ne change jamais, au masculin comme au pluriel.'],n:'<b>내</b> : « mon » entre amis (내 친구). <b>우리</b> : « notre », que les Coréens emploient souvent là où on dirait « mon ».'},
+     {at:4,t:'Dire ton prénom',x:['Un prénom étranger s’écrit comme il se prononce : Léa devient 레아.','Regarde ensuite sa dernière lettre : 레아 finit par une voyelle, donc 레아<b>예요</b>. 민준 finit par une consonne, donc 민준<b>이에요</b>.'],n:'<b>저는 레아예요</b> (« je suis Léa ») marche aussi bien, et c’est plus court.',q:'cop'}]}],
+ r:[['안녕하세요!','Bonjour !','안녕하세요. 만나서 반가워요.','Bonjour. Enchanté(e).','안녕히 가세요.','제 친구예요.'],
+    ['저는 지민이에요.','Je suis Jimin.','저는 레아예요.','Je suis Léa.','안녕히 계세요.','감사합니다.'],
+    ['저는 한국 사람이에요.','Je suis coréen(ne).','저는 프랑스 사람이에요.','Je suis français(e).','안녕히 계세요.','감사합니다.'],
+    ['안녕히 가세요.','Au revoir. (Tu pars, l’autre reste.)','안녕히 계세요.','Au revoir.','만나서 반가워요.','제 이름은 레아예요.']]},
+{t:'Poser une question',d:'Te faire comprendre, demander quoi, où, quand et combien.',l:[
+ {s:['Oui ou non ? Les mots','Oui ou non ? Les phrases'],t:'Oui ou non ?',w:'영어|yeong-eo|Anglais (langue);한국어|hangugeo|Coréen (langue);아니에요|anieyo|Ne pas être',
+  p:'학생+이에요?|haksaeng-ieyo?|Vous êtes étudiant(e) ?;네, 학생+이에요|ne, haksaeng-ieyo|Oui, je suis étudiant(e);영어 하세요?|yeong-eo haseyo?|Vous parlez anglais ?;한국어 못해요|hangugeo mothaeyo (dis « mo-tae-yo »)|Je ne parle pas coréen;저+는 학생+이 아니에요|jeoneun haksaeng-i anieyo|Je ne suis pas étudiant(e);제 친구+가 아니에요|je chinguga anieyo|Ce n’est pas mon ami(e)',
+  g:[{at:0,t:'👂 La consonne du bas glisse',x:['Quand la syllabe suivante commence par un ㅇ muet, la consonne du bas passe dessus, comme une liaison en français.','한국<b>어</b> se dit « han-gou-<b>go</b> ». 이름<b>이</b> se dit « i-reu-<b>mi</b> ».']},
+     {at:3,t:'Une question, c’est un ton qui monte',x:['L’ordre des mots ne change pas. Tu montes la voix à la fin.','On ne dit presque jamais « tu » ou « vous » : le contexte suffit.'],e:['네, 학생이에요','학생이에요?'],n:'<b>-(으)세요?</b> : la même question avec plus de respect, comme 학생이세요?. <b>입니까?</b> : version très formelle de 이에요?.'},
+     {at:7,t:'Dire « ne pas être »',x:['Nom + <b>이</b> ou <b>가</b> + 아니에요.','Après une <b>consonne</b> : 학생<b>이</b> 아니에요. Après une <b>voyelle</b> : 친구<b>가</b> 아니에요.'],n:'<b>아닙니다</b> : plus formel. <b>아니야</b> : entre amis. 아니에요 tout seul veut aussi dire « non, pas du tout » ou « de rien ».',q:'neg'}]},
+ {s:['Quoi ? Qui ? Les mots','Quoi ? Qui ? Les phrases'],t:'Quoi ? Qui ?',w:'뭐|mwo|Quoi;누구|nugu|Qui;이거|igeo|Ceci (près de moi);그거|geugeo|Cela (près de toi);저거|jeogeo|Cela, là-bas (loin de nous);지도|jido|Plan, carte (pour s’orienter);커피|keopi|Café',
+  p:'이거 뭐+예요?|igeo mwo-yeyo?|Qu’est-ce que c’est ?;누구+예요?|nugu-yeyo?|Qui est-ce ?;이름+이 뭐+예요?|ireumi mwo-yeyo?|Comment vous appelez-vous ?;이거 커피+예요|igeo keopi-yeyo|C’est du café',
+  g:[{at:4,t:'이거, 그거, 저거',x:['<b>이</b>거 : près de moi.','<b>그</b>거 : près de la personne à qui je parle.','<b>저</b>거 : loin de nous deux.'],n:'<b>이것, 그것, 저것</b> : les mêmes mots en version complète, à l’écrit ou en langage formel.',q:'dem'},
+     {at:7,t:'Le mot de question reste à sa place',x:['En coréen, on ne déplace rien : « ceci + quoi + être ? ».','La réponse prend la place du mot de question : 이거 <b>뭐</b>예요? → 이거 <b>커피</b>예요.']}]},
+ {s:['Où ? Quand ? Combien ? Les mots','Où ? Quand ? Combien ? Les phrases'],t:'Où ? Quand ? Combien ?',w:'어디|eodi|Où;언제|eonje|Quand;얼마|eolma|Combien (prix);화장실|hwajangsil|Toilettes;지하철역|jihacheollyeok|Station de métro;출구|chulgu|Sortie;출발|chulbal|Départ',
+  p:'화장실+이 어디+예요?|hwajangsiri eodi-yeyo?|Où sont les toilettes ?;지하철역+이 어디+예요?|jihacheollyeogi eodi-yeyo?|Où est le métro ?;출구+가 어디+예요?|chulguga eodi-yeyo?|Où est la sortie ?;출발+이 언제+예요?|chulbari eonje-yeyo?|C’est quand, le départ ?;이거 얼마+예요?|igeo eolma-yeyo?|Combien ça coûte ?',
+  g:[{at:4,t:'이 / 가 : le sujet de la question',x:['La chose dont on demande où ou quand prend <b>이</b> après une <b>consonne</b> et <b>가</b> après une <b>voyelle</b>.','화장실<b>이</b> 어디예요? 출구<b>가</b> 어디예요?'],n:'À l’oral, on l’oublie souvent : 화장실 어디예요? est compris partout.',q:'sub'},
+     {at:7,t:'Une seule formule pour tout demander',x:['Chose + 이/가 + <b>mot de question</b> + 예요?','Change le mot de question et tu changes la question.'],q:'ask'}]}],
+ r:[['이름이 뭐예요?','Comment vous appelez-vous ?','제 이름은 레아예요.','Je m’appelle Léa.','이거 커피예요.','감사합니다.'],
+    ['학생이에요?','Vous êtes étudiant(e) ?','아니요, 저는 관광객이에요.','Non, je suis touriste.','네, 화장실이에요.','안녕히 가세요.'],
+    ['이거 뭐예요?','Qu’est-ce que c’est ?','커피예요.','C’est du café.','저는 관광객이에요.','네, 감사합니다.'],
+    ['한국어 하세요?','Vous parlez coréen ?','아니요, 한국어 못해요. 영어 하세요?','Non, je ne parle pas coréen. Vous parlez anglais ?','이거 얼마예요?','네, 커피예요.']]},
+{t:'Commander et acheter',d:'Demander quelque chose, savoir s’il y en a, donner une quantité.',l:[
+ {t:'S’il vous plaît',w:'물|mul|Eau;빵|ppang|Pain;메뉴|menyu|Menu, carte du restaurant;카드|kadeu|Carte bancaire;주세요|juseyo|Donnez-moi, s’il vous plaît;여기요|yeogiyo|Excusez-moi ! (pour appeler)',
+  p:'물 주세요|mul juseyo|De l’eau, s’il vous plaît;이거 주세요|igeo juseyo|Ceci, s’il vous plaît;카드 돼요?|kadeu dwaeyo?|Vous prenez la carte bancaire ?;계산해 주세요|gyesanhae juseyo|L’addition, s’il vous plaît',
+  g:[{at:0,t:'👂 Doux, soufflé ou serré',x:['<b>바</b> : doux. <b>파</b> : soufflé, avec de l’air. <b>빠</b> : serré, sans air.','Test : mets une feuille devant ta bouche. Elle bouge pour 파, pas pour 빠.','빵 (pain) commence par le son serré.'],so:'f'},
+     {at:4,t:'Nom + 주세요',x:['Dis ce que tu veux, puis <b>주세요</b>. C’est tout.','Tu ne connais pas le mot ? Montre du doigt : 이거 주세요.'],n:'<b>을 / 를</b> après le nom (물을 주세요) : la particule du complément. Elle est correcte, mais on l’omet souvent à l’oral.',q:'want'}]},
+ {s:['Il y en a ? Les mots','Il y en a ? Les phrases'],t:'Il y en a ?',w:'있어요|isseoyo|Il y a, avoir;없어요|eopseoyo|Il n’y a pas, ne pas avoir;자리|jari|Place (pour s’asseoir);표|pyo|Billet, ticket;와이파이|waipai|Wi-Fi;맛있어요|masisseoyo|C’est bon (à manger)',
+  p:'물 있어요?|mul isseoyo?|Vous avez de l’eau ?;와이파이 있어요?|waipai isseoyo?|Il y a du Wi-Fi ?;자리 있어요?|jari isseoyo?|Il y a de la place ?;표+가 없어요|pyoga eopseoyo|Je n’ai pas de billet',
+  g:[{at:2,t:'있어요 et 없어요',x:['<b>있어요</b> veut dire « il y a » et aussi « avoir ». <b>없어요</b> est son contraire.','Avec un ton qui monte, tu demandes : 물 있어요?'],n:'<b>있습니다 / 없습니다</b> : plus formel, fréquent dans les annonces. <b>있어 / 없어</b> : entre amis. Pour une personne à respecter, « être là » devient <b>계세요</b>, comme dans 안녕히 계세요.',q:'have'},
+     {at:8,t:'이 / 가, encore',x:['Ce qu’on a, ou ce qu’il y a, prend <b>이</b> après une consonne et <b>가</b> après une voyelle.','À l’oral, on l’oublie souvent dans les questions courtes : 물 있어요?'],q:'sub'}]},
+ {t:'Un, deux, trois',w:'하나|hana|Un;둘|dul|Deux;셋|set|Trois;넷|net|Quatre;잔|jan|Verre, tasse (pour compter);개|gae|Objet (pour compter);명|myeong|Personne (pour compter)',
+  p:'커피 한 잔 주세요|keopi han jan juseyo|Un café, s’il vous plaît (une tasse);커피 두 잔 주세요|keopi du jan juseyo|Deux cafés, s’il vous plaît;빵 세 개 주세요|ppang se gae juseyo|Trois pains, s’il vous plaît;네 명+이에요|ne myeong-ieyo|Nous sommes quatre',
+  g:[{at:4,t:'On compte avec un mot spécial',x:['L’ordre est : chose + nombre + compteur.','<b>잔</b> pour les verres et les tasses, <b>개</b> pour les objets, <b>명</b> pour les personnes.'],n:'Il existe d’autres compteurs, comme <b>병</b> pour les bouteilles. Si tu hésites pour un objet, 개 sera compris.',q:'cnt'},
+     {at:7,t:'Les nombres raccourcissent',x:['Devant un compteur : 하나 → <b>한</b>, 둘 → <b>두</b>, 셋 → <b>세</b>, 넷 → <b>네</b>.','네 veut donc dire « oui » ou « quatre » selon la phrase.'],n:'Le coréen a une <b>deuxième série de nombres</b> : 일, 이, 삼, 사 (1, 2, 3, 4). Elle sert pour les prix, les dates et les minutes.',q:'num'}]}],
+ r:[['자리 있어요?','Il y a de la place ?','네, 있어요.','Oui, il y en a.','제 친구예요.','저는 학생이에요.'],
+    ['커피 있어요?','Vous avez du café ?','아니요, 없어요.','Non, il n’y en a pas.','네, 학생이에요.','만나서 반가워요.'],
+    ['네 명이에요?','Vous êtes quatre ?','아니요, 세 명이에요.','Non, nous sommes trois.','빵 주세요.','네, 맛있어요.'],
+    ['맛있어요?','C’est bon ?','네, 맛있어요. 감사합니다.','Oui, c’est bon. Merci.','아니요, 두 명이에요.','이름이 뭐예요?']]}];
+// Leçons bonus, facultatives : vocabulaire de tous les jours
+const BONUS=[['Les proches et le temps','집|jip|Maison;가족|gajok|Famille;엄마|eomma|Maman;아빠|appa|Papa;아이|ai|Enfant;사랑|sarang|Amour;오늘|oneul|Aujourd’hui;내일|naeil|Demain'],
+['Dehors','하늘|haneul|Ciel;비|bi|Pluie;바다|bada|Mer;산|san|Montagne;날씨|nalssi|Temps qu’il fait;길|gil|Rue, chemin;차|cha|Voiture;나무|namu|Arbre'],
+['À table','밥|bap|Riz cuit, repas;김치|gimchi|Kimchi;고기|gogi|Viande;사과|sagwa|Pomme;우유|uyu|Lait;맥주|maekju|Bière;계란|gyeran|Œuf;매워요|maewoyo|C’est épicé']];
+// « Tu entendras aussi » : autres formes selon la situation ou la politesse
+const AUSSI={
+'계란':'<b>달걀</b>, exactement le même sens.','매워요':'<b>안 매워요</b> : « ce n’est pas épicé ». Bon à connaître au restaurant.','집':'<b>댁</b>, très respectueux, pour la maison de quelqu’un d’autre.','엄마':'<b>어머니</b>, « mère », plus poli.','아빠':'<b>아버지</b>, « père », plus poli.','고기':'<b>소고기</b> (bœuf), <b>돼지고기</b> (porc), <b>닭고기</b> (poulet).',
+'안녕하세요':'<b>안녕</b> entre amis proches, <b>안녕하십니까</b> en langage très formel.',
+'네':'<b>예</b>, un peu plus formel, et <b>응</b> entre amis.',
+'아니요':'<b>아뇨</b>, sa version raccourcie, et <b>아니</b> entre amis.',
+'감사합니다':'<b>고맙습니다</b>, tout aussi poli, <b>고마워요</b>, plus léger, et <b>고마워</b> entre amis.',
+'안녕히 가세요':'<b>잘 가</b> entre amis.',
+'안녕히 계세요':'<b>잘 있어</b> entre amis.',
+'죄송합니다':'<b>미안해요</b>, moins formel, et <b>미안해</b> entre amis. Pour passer dans la foule, on dit plutôt <b>잠시만요</b> (« un instant »).',
+'만나서 반가워요':'<b>만나서 반갑습니다</b>, plus formel, ou juste <b>반갑습니다</b>.',
+'저':'<b>나</b>, « moi » entre amis. 저 est la forme modeste, à garder avec les inconnus.',
+'사람':'<b>분</b>, plus respectueux, quand on parle de quelqu’un d’autre.',
+'프랑스 사람':'La question <b>어느 나라 사람이에요?</b> ou <b>어디에서 왔어요?</b> : « d’où venez-vous ? ».',
+'이름':'<b>성함</b>, très poli, quand on te demande ton nom à l’hôtel par exemple.',
+'한국어':'<b>한국말</b>, plus courant à l’oral.',
+'영어 하세요?':'<b>영어 할 수 있어요?</b> : « vous pouvez parler anglais ? ».',
+'한국어 못해요':'<b>한국어 잘 못해요</b> : « je ne parle pas bien coréen ». Plus nuancé si tu connais quelques phrases.',
+'뭐':'<b>무엇</b>, la forme complète, à l’écrit ou en langage formel.',
+'누구예요?':'<b>누구세요?</b>, plus poli, à la porte ou au téléphone.',
+'이거 뭐예요?':'<b>이게 뭐예요?</b>, même sens (이게 = 이거 + 이), et <b>이거 뭐야?</b> entre amis.',
+'이름이 뭐예요?':'<b>성함이 어떻게 되세요?</b>, la version très polie, à l’hôtel ou pour une réservation.',
+'지하철역':'<b>지하철</b>, le métro lui-même, <b>기차역</b>, la gare de trains, et <b>역</b> tout court pour les deux.',
+'화장실이 어디예요?':'<b>화장실이 어디에 있어요?</b>, même sens : « où se trouvent les toilettes ? ».',
+'언제':'<b>몇 시</b>, « quelle heure », quand on veut une heure précise.',
+'이거 얼마예요?':'<b>얼마입니까?</b>, plus formel, et <b>전부 얼마예요?</b> pour le prix total.',
+'메뉴':'<b>메뉴판</b>, la carte qu’on te tend. 메뉴 désigne aussi un plat de la carte.',
+'주세요':'<b>주십시오</b>, plus formel, sur les panneaux, et <b>줘</b> entre amis.',
+'여기요':'<b>저기요</b>, même usage, et aussi pour aborder quelqu’un dans la rue.',
+'카드 돼요?':'<b>카드 되나요?</b>, même sens, un peu plus doux.',
+'계산해 주세요':'<b>계산할게요</b> : « je vais payer ». On paie souvent à la caisse, en sortant.',
+'맛있어요':'<b>맛있습니다</b>, plus formel, et <b>맛있어</b> entre amis.',
+'명':'<b>분</b>, plus poli. À l’entrée d’un restaurant : <b>몇 분이세요?</b>, « vous êtes combien ? ».'};
+// Image et astuce de mémoire de chaque mot, puis image de chaque phrase
+const MEMO={
+'안녕하세요':['👋','안녕 veut dire « paix, bien-être ». Tu demandes à l’autre s’il va en paix.'],
+'네':['🙆','Piège : « né » ressemble à « non », mais c’est oui ! Hoche la tête chaque fois que tu le dis.'],
+'아니요':['🙅','« A-ni-yo » : pense à « ah, je nie ! ».'],
+'감사합니다':['🙏','On écrit « hap-ni-da », mais on dit « ham-ni-da » : le ㅂ devient « m » devant ㄴ.'],
+'안녕히 가세요':['🚶','가 veut dire « aller ». « Ga » comme « gare » : l’autre s’en va.'],
+'안녕히 계세요':['🏠','계 se dit « gué ». Imagine l’autre qui guette ton départ depuis sa porte : il reste.'],
+'죄송합니다':['🙇','« Tchwé-song-ham-ni-da » : la même fin que 감사합니다. Incline un peu la tête en le disant.'],
+'만나서 반가워요':['🤝','만나서 = « de se rencontrer », 반가워요 = « je suis content(e) ».'],
+'저':['🙋','Un « djo » très ouvert, comme dans « port ». Pose la main sur ta poitrine en le disant.'],
+'학생':['🎓','« Hak-sèng » : imagine un étudiant qui « hacke » ses examens.'],
+'관광객':['📸','« Gwan-gwang-gèk » : le bruit d’un vieil appareil photo de touriste.'],
+'사람':['🧍','« Sa-ram » : imagine une personne qui rame. Ferme bien la bouche sur le « m ».'],
+'프랑스 사람':['🇫🇷','« Peu-rang-seu » : c’est « France » découpé en syllabes coréennes, plus 사람 (personne).'],
+'한국 사람':['🇰🇷','한국 = la Corée, avec le même 한 que dans 한글 (hangeul). Puis 사람, personne.'],
+'이름':['📛','« I-reum » : pour ㅡ, dis « ou » en étirant les lèvres comme pour sourire.'],
+'제':['👈','« Djé » : pense à « j’ai ». Ce que j’ai est à moi.'],
+'친구':['🍻','« Tchin-gou » : on dit « tchin ! » avec ses amis.'],
+'처음':['🌱','« Tcho-eum » : imagine ton premier voyage en train, tcho-tcho.'],
+'영어':['🇬🇧','La fin 어 veut dire « langue ». « Yong-o », avec deux « o » ouverts.'],
+'한국어':['💬','한국 (Corée) + 어 (langue). Le ㄱ glisse sur la voyelle : « han-gou-go ».'],
+'아니에요':['❌','Le même début que 아니요 (non) : « non-être ».'],
+'뭐':['❓','« Mwo » : un « mooo ? » de vache étonnée, bouche ouverte.'],
+'누구':['🕵️','« Nou-gou » : quelqu’un frappe. « C’est nous ! » « Nou-gou ? »'],
+'이거':['👇','이 comme « ici » : c’est ici, près de moi.'],
+'그거':['👉','Montre la personne en face : c’est chez elle.'],
+'저거':['🔭','Tends le bras au loin en le disant. Attention, 저 tout seul veut dire « moi ».'],
+'지도':['🗺️','« Dji-do » : imagine un combat de judo avec une carte impossible à replier.'],
+'커피':['☕','C’est « coffee ». Le son « f » n’existe pas en coréen, il devient un « p » soufflé.'],
+'어디':['📍','« O-di » : « Oh, dis, c’est où ? »'],
+'언제':['📅','« On-djé » : « On y va quand ? On… jeudi ? »'],
+'얼마':['💰','« Ol-ma » : « Holà, ma bourse ! »'],
+'화장실':['🚻','화장 = maquillage, 실 = salle : l’endroit où l’on se remaquille. Dis « chil » à la fin.'],
+'지하철역':['🚇','지하 = sous terre, 철 = fer, 역 = station. On entend « dji-ha-tchol-lyok ».'],
+'출구':['🚪','« Tchoul-gou » : 출 = sortir. Pense à « tchao ! » en passant la porte.'],
+'출발':['🛫','Le même 출 (sortir) que dans 출구 : pour partir, il faut sortir.'],
+'물':['💧','« Moul » : imagine des moules dans l’eau.'],
+'빵':['🍞','Presque « pain », avec un « p » très serré, sans souffle.'],
+'메뉴':['📋','C’est « menu », dit « mé-nyou ».'],
+'카드':['💳','C’est « card » en anglais, avec un « k » soufflé : « ka-deu ».'],
+'주세요':['🤲','« Djou-sé-yo » : tends les deux mains en le disant.'],
+'여기요':['🙋‍♀️','여기 = ici. Tu lèves la main : « par ici ! »'],
+'있어요':['✅','« I-sso-yo » : le ㅆ glisse sur la voyelle suivante.'],
+'없어요':['🚫','« Op-so-yo » : « Oups, il n’y en a plus ! »'],
+'자리':['🪑','« Dja-ri » : « J’arrive, garde-moi une place ! »'],
+'표':['🎫','« Pyo », avec un petit souffle : souffle sur ton billet.'],
+'와이파이':['📶','C’est « Wi-Fi » à l’anglaise : « wa-i-pa-i ». Encore un « f » devenu « p ».'],
+'맛있어요':['😋','맛 = goût, 있어요 = il y a : « il y a du goût ! ». On dit « ma-chi-sso-yo ».'],
+'하나':['1️⃣','« Ha-na » : imagine une seule amie, Hana, qui lève un doigt.'],
+'둘':['2️⃣','« Toul », comme la ville : on part à deux à Toul.'],
+'셋':['3️⃣','« Set » : un match en trois sets.'],
+'넷':['4️⃣','« Net » : un carré bien net, à quatre côtés.'],
+'잔':['🥂','« Djan » : Jean lève son verre.'],
+'개':['📦','« Gè ». 개 veut aussi dire « chien » : imagine un chien qui garde tes paquets.'],
+'명':['👥','« Myong » : compte les têtes autour de la table avec ce mot.'],
+'집':['🏡','« Djip » : une Jeep garée devant la maison.'],
+'가족':['👨‍👩‍👧','« Ga-djok » : imagine toute la famille en jogging.'],
+'엄마':['👩','« Om-ma » : presque « maman ».'],
+'아빠':['👨','« A-ppa » : presque « papa », avec un « p » serré.'],
+'아이':['🧒','« A-i » : « Aïe ! », crie l’enfant qui tombe.'],
+'사랑':['❤️','« Sa-rang » : très proche de 사람 (personne). Seule la fin change, « ng » au lieu de « m ».'],
+'오늘':['☀️','« O-neul » : « Oh, le soleil est là aujourd’hui ! »'],
+'내일':['🌅','« Nè-il » : « Naît-il demain ? »'],
+'하늘':['☁️','« Ha-neul » : un grand « ha ! » en levant les yeux au ciel.'],
+'비':['🌧️','« Bi » : bip, bip, bip, les gouttes sur le toit.'],
+'바다':['🌊','« Ba-da » : « bada-boum ! », la vague s’écrase.'],
+'산':['⛰️','Tu le verras à la fin des noms de montagnes, comme 북한산 (Bukhansan) à Séoul.'],
+'날씨':['🌤️','« Nal-ssi » : 날 veut dire « jour ». L’humeur du jour, c’est la météo.'],
+'길':['🛣️','« Gil » : tu le verras à la fin de beaucoup de noms de rues.'],
+'차':['🚗','« Tcha ». Le même mot veut aussi dire « thé » : imagine une voiture qui roule au thé.'],
+'나무':['🌳','« Na-mou » : imagine un arbre tout mou.'],
+'밥':['🍚','Tu le connais déjà dans 비빔밥 (bibimbap) et 김밥 (gimbap).'],
+'김치':['🥬','Les Coréens le disent pour sourire sur les photos, comme notre « ouistiti ».'],
+'고기':['🥩','« Go-gi » : comme dans 불고기 (bulgogi), le bœuf grillé.'],
+'사과':['🍎','« Sa-gwa » veut aussi dire « excuses » : offre une pomme pour te faire pardonner.'],
+'우유':['🥛','« Ou-you » : « Hou hou, il y a du lait ? »'],
+'맥주':['🍺','« Mèk-djou » : 주 = alcool, comme dans 소주 (soju).'],
+'계란':['🥚','« Gué-ran » : imagine un œuf en équilibre sur un guéridon.'],
+'매워요':['🌶️','« Mè-wo-yo » : « Mais… wow ! », ça pique.'],
+'저는 관광객이에요':['📸'],'저는 레아예요':['🙋'],'저는 프랑스 사람이에요':['🇫🇷'],'제 이름은 레아예요':['📛'],'제 이름은 민준이에요':['📛'],'제 친구예요':['🍻'],'한국은 처음이에요':['🌱'],
+'학생이에요?':['🎓❓'],'네, 학생이에요':['🎓🙆'],'영어 하세요?':['🇬🇧❓'],'한국어 못해요':['💬🙅'],'저는 학생이 아니에요':['🎓❌'],'제 친구가 아니에요':['🍻❌'],
+'이거 뭐예요?':['👇❓'],'누구예요?':['🕵️'],'이름이 뭐예요?':['📛❓'],'이거 커피예요':['👇☕'],
+'화장실이 어디예요?':['🚻📍'],'지하철역이 어디예요?':['🚇📍'],'출구가 어디예요?':['🚪📍'],'출발이 언제예요?':['🛫📅'],'이거 얼마예요?':['👇💰'],
+'물 주세요':['💧🤲'],'이거 주세요':['👇🤲'],'카드 돼요?':['💳❓','돼요 = « ça marche ». Carte + ça marche ?'],'계산해 주세요':['🧾🤲','계산 = calcul. Tu demandes qu’on fasse le calcul.'],
+'물 있어요?':['💧❓'],'와이파이 있어요?':['📶❓'],'자리 있어요?':['🪑❓'],'표가 없어요':['🎫🚫'],
+'커피 한 잔 주세요':['☕'],'커피 두 잔 주세요':['☕☕'],'빵 세 개 주세요':['🍞🍞🍞'],'네 명이에요':['👥👥']};
+const CONSEILS=['Dis tout à voix haute, même seul(e). La bouche apprend autant que les yeux.','Cinq minutes le matin et cinq le soir valent mieux qu’une demi-heure d’un coup.','Ferme les yeux et vois l’image du mot pendant que tu le prononces. Plus elle est absurde, mieux elle tient.','Invente ta propre image si la nôtre ne te parle pas. C’est souvent la tienne qui reste.','Fais le geste avec le mot : tends les mains pour 주세요, montre du doigt pour 이거.','Essaie de retrouver le mot avant de regarder la réponse. L’effort, même raté, aide à retenir.','Nomme en coréen ce que tu vois dans la journée : 물, 커피, 카드…','Une erreur est utile : le mot reviendra plus vite, au bon moment.'];
+// Oreille : syllabes proches pour un francophone
+const SONS={o:[['어','오'],['저','조'],['너','노'],['거','고'],['서','소'],['머','모']],eu:[['으','우'],['그','구'],['드','두'],['스','수'],['르','루'],['므','무']],f:[['바','파','빠'],['다','타','따'],['가','카','까'],['자','차','짜']]};
+const ASTSON={o:'ㅓ : bouche ouverte, comme « port ». ㅗ : lèvres rondes, comme « mot ».',eu:'ㅡ : lèvres étirées. ㅜ : lèvres rondes, comme « fou ».',f:'Simple : doux. Soufflée (un trait en plus) : de l’air sort. Double : serrée, sans air.'};
+// Réponses au clavier également acceptées
+const BON={'감사합니다':['고맙습니다'],'아니요':['아뇨'],'네':['예'],'죄송합니다':['미안합니다','미안해요'],'만나서 반가워요':['만나서 반갑습니다','반가워요','반갑습니다'],'여기요':['저기요'],'한국어':['한국말'],'이거 뭐예요?':['이게 뭐예요'],'누구예요?':['누구세요'],'제 이름은 레아예요':['저는 레아예요'],'제 이름은 민준이에요':['저는 민준이에요'],'한국어 못해요':['한국말 못해요'],'카드 돼요?':['카드 되나요'],'화장실이 어디예요?':['화장실 어디예요','화장실이 어디에 있어요'],'지하철역이 어디예요?':['지하철역 어디예요','지하철역이 어디에 있어요','지하철이 어디예요'],'출구가 어디예요?':['출구 어디예요','출구가 어디에 있어요'],'표가 없어요':['표 없어요'],'물 주세요':['물을 주세요']};
+const IT={};
+// Chaque leçon est coupée en deux parties courtes : les mots, puis les phrases (qui font réviser les mots)
+COURS.forEach((c,ci)=>{const lire=(s,p)=>s.split(';').map(x=>{const[m,r,f]=x.split('|'),k=m.replace(/\+/g,''),[e,a]=MEMO[k]||['',''];
+return IT[k]={k,r,f,p,e,a,c:ci,m:p?m.replace(/[?,.!]/g,'').split(/[ +]/):null}});
+c.l=c.l.flatMap(l=>{const w=lire(l.w,false),i=[...w,...lire(l.p,true)],n=l.cut||w.length;
+return[{t:l.s?l.s[0]:l.t+' : les mots',i:i.slice(0,n),g:l.g.filter(g=>g.at<n)},{t:l.s?l.s[1]:l.t+' : les phrases',i:i.slice(n),g:l.g.filter(g=>g.at>=n).map(g=>({...g,at:g.at-n})),av:i.slice(0,n)}]});
+c.l.forEach((l,li)=>l.i.forEach(x=>x.l=li));
+c.l.push({t:'Révision du cours',rev:true,i:c.l.flatMap(l=>l.i),g:[]},{t:'Bonus : '+BONUS[ci][0],bonus:true,i:lire(BONUS[ci][1],false),g:[]});c.l[7].i.forEach(x=>x.l=7)});
+// Règles à compléter : les questions sont tirées au hasard à chaque passage
+const batchim=w=>(w.charCodeAt(w.length-1)-0xAC00)%28;
+const N=s=>s.split(';').map(x=>x.split(','));
+const GENS=N('학생,étudiant(e);친구,ami(e);관광객,touriste'),LIEUX=N('화장실,toilettes;지하철역,station de métro;기차역,gare;출구,sortie;호텔,hôtel;카페,café (le lieu);편의점,supérette'),CHOSES=N('커피,café;물,eau;빵,pain;표,billet;지도,plan;카드,carte bancaire;가방,sac;여권,passeport;우유,lait;메뉴,menu'),NOMS=[...GENS,...CHOSES];
+const allo=(n,c,v,q,f)=>{const b=batchim(n)>0;return{q,f,o:[c,v],a:b?c:v,w:`${n} finit par une ${b?'consonne':'voyelle'}, donc ${b?c:v}.`}};
+const fixe=(q,f,a,o,w)=>({q,f,a,o:mix(o),w});
+const NB=[['한','un'],['두','deux'],['세','trois'],['네','quatre']],CPT=[['커피','잔','café'],['우유','잔','lait'],['빵','개','pain'],['사과','개','pomme'],['학생','명','étudiant(e)'],['친구','명','ami(e)']];
+const DR={
+cop(){const[n,f]=pick(NOMS);return allo(n,'이에요','예요',n+'___','être : '+f)},
+top(){const[n,f]=pick([...GENS,['저','moi'],['제 이름','mon prénom']]);return allo(n,'은','는',n+'___ …','quant à : '+f)},
+neg(){const[n,f]=pick(NOMS);return allo(n,'이','가',n+'___ 아니에요','ne pas être : '+f)},
+sub(){const ou=Math.random()<.5,[n,f]=pick(ou?LIEUX:CHOSES),[v,s]=ou?['어디예요?','où est']:pick([['있어요','il y a'],['없어요','il n’y a pas']]);return allo(n,'이','가',n+'___ '+v,s+' : '+f)},
+bye(){const part=Math.random()<.5;return fixe('안녕히 ___',part?pick(['Ton ami s’en va, toi tu restes.','Un invité quitte ton appartement.']):pick(['Tu quittes un magasin, le vendeur reste.','Tu t’en vas, ton ami reste chez lui.']),part?'가세요':'계세요',['가세요','계세요'],part?'L’autre part : 가세요.':'L’autre reste : 계세요.')},
+dem(){const[f,a,w]=pick([['Tu tiens une bouteille dans ta main.','이거','Près de moi : 이거.'],['Le plat est posé juste devant toi.','이거','Près de moi : 이거.'],['Ton ami tient un gâteau dans sa main.','그거','Près de l’autre : 그거.'],['L’objet est à côté de la personne à qui tu parles.','그거','Près de l’autre : 그거.'],['L’objet est loin de vous deux.','저거','Loin de nous deux : 저거.'],['Tu montres une affiche de l’autre côté de la rue.','저거','Loin de nous deux : 저거.']]);return fixe('___ 뭐예요?',f,a,['이거','그거','저거'],w)},
+ask(){const[q,f,a]=pick([['화장실이 ___예요?','Tu cherches les toilettes.','어디'],['지하철역이 ___예요?','Tu cherches le métro.','어디'],['출발이 ___예요?','Tu veux savoir quand part le train.','언제'],['출구가 ___예요?','Tu cherches la sortie.','어디'],['이거 ___예요?','Tu veux connaître le prix.','얼마'],['이름이 ___예요?','Tu veux connaître un prénom.','뭐']]);return fixe(q,f,a,mix(['어디','언제','얼마','뭐'].filter(x=>x!==a)).slice(0,2).concat(a),`${a} = ${IT[a].f.toLowerCase()}.`)},
+want(){const L=[['물','de l’eau'],['빵','du pain'],['커피','un café'],['메뉴','la carte']];const[a,f]=pick(L);return fixe('___ 주세요',`Tu veux ${f}.`,a,mix(L.map(x=>x[0]).filter(x=>x!==a)).slice(0,2).concat(a),`${a} 주세요 : ${f}, s’il vous plaît.`)},
+have(){const y=Math.random()<.5,[n,f]=pick([['물','eau'],['커피','café'],['자리','place'],['표','billet'],['와이파이','Wi-Fi'],['빵','pain']]);return fixe(n+' ___',`${f} : ${y?'il y en a':'il n’y en a pas'}`,y?'있어요':'없어요',['있어요','없어요'],y?'있어요 = il y a.':'없어요 = il n’y a pas.')},
+cnt(){const[n,c,f]=pick(CPT),[k,t]=pick(NB);return fixe(`${n} ${k} ___`,`${f} × ${NB.findIndex(x=>x[0]===k)+1}`,c,['잔','개','명'],{잔:'잔 pour les verres et les tasses.',개:'개 pour les objets.',명:'명 pour les personnes.'}[c])},
+num(){const[n,c,f]=pick(CPT),i=Math.random()*4|0,a=NB[i][0];return fixe(`${n} ___ ${c}`,`${f} × ${i+1}`,a,mix(NB.map(x=>x[0]).filter(x=>x!==a)).slice(0,2).concat(a),`${['하나','둘','셋','넷'][i]} devient ${a} devant ${c}.`)}};
+// Progression : fini = leçons terminées, it = mémoire de chaque mot (niveau, jour de révision), ses = séance en cours
+const CKEY='hangeul-cours-v1',vide=()=>({fini:{},it:{},ses:null});let C=vide();
+try{Object.assign(C,JSON.parse(localStorage.getItem(CKEY))||{})}catch(e){}
+const csave=()=>{try{localStorage.setItem(CKEY,JSON.stringify(C))}catch(e){}};
+const jour=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),DELAI=[0,1,2,4,8,16,32];
+const connus=()=>Object.keys(C.it).filter(k=>IT[k]),dus=()=>connus().filter(k=>C.it[k].d<=jour());
+let muet=false,sansClavier=false;
+const entend=()=>{if(muet||!window.speechSynthesis)return false;const v=speechSynthesis.getVoices();return!v.length||v.some(x=>/^ko/i.test(x.lang))};
+try{speechSynthesis.getVoices()}catch(e){}
+const enCours=on=>{$('modes').style.display=on?'none':'';document.querySelector('h1').style.display=on?'none':'';scrollTo(0,0)};
+function cours(){enCours(false);V.innerHTML='';const n=connus().length,d=dus().length;
+if(n){V.append(el('button',C.ses&&C.ses.id==='rep'?'Reprendre la répétition':d?`Répéter (${d} à revoir)`:'Répéter quand même','go',()=>C.ses&&C.ses.id==='rep'?etape():repeter()),
+el('p',d?'Commence par là : ces mots et phrases sont sur le point d’être oubliés.':'Rien à revoir aujourd’hui. Tu peux quand même t’entraîner.'))}
+V.append(el('div',`<p class="memo"><b>💡 Conseil</b> ${CONSEILS[jour()%CONSEILS.length]}</p>`));
+COURS.forEach((c,ci)=>{V.append(el('h2',`Cours ${ci+1} · ${c.t}`),el('p',c.d));
+c.l.forEach((l,li)=>{const id=ci+'-'+li,ok=C.fini[id],ouvert=!li||l.bonus||C.fini[ci+'-'+(li-1)]||ok,ses=C.ses&&C.ses.id===id;
+const b=el('button',`<span class="n">${ok?'✓':l.bonus?'🎁':ouvert?li+1:'🔒'}</span><span><b>${l.t}</b><small>${l.rev?'Tout le cours et un mini-dialogue':l.i.slice(0,3).map(x=>x.e+' '+x.k).join(', ')+(l.i.length>3?'…':'')}</small></span><span>${ses?'En cours':''}</span>`,'les'+(ok?' fini':''),()=>apercu(ci,li));
+b.disabled=!ouvert;V.append(b)})})}
+const aussi=t=>t?`<p class="aussi"><b>Tu entendras aussi</b> ${t}</p>`:'';
+const astuce=i=>i.a||i.m?`<p class="memo"><b>💡 Pour t’en souvenir</b> ${i.a||'Retiens-la par morceaux : '+i.m.join(' + ')+'.'}</p>`:'';
+const carte=(k)=>el('button',`<span class="em">${IT[k].e}</span><b class="ko" lang="ko">${k}</b><i>${IT[k].r}</i>${IT[k].f}`,'phr',()=>say(k));
+function regle(g){const d=el('div',`<h3>${g.t}</h3>`+g.x.map(x=>`<p>${x}</p>`).join(''),'regle');(g.e||[]).forEach(k=>d.append(carte(k)));if(g.n)d.insertAdjacentHTML('beforeend',aussi(g.n));return d}
+function apercu(ci,li){enCours(false);const c=COURS[ci],l=c.l[li],id=ci+'-'+li,ses=C.ses&&C.ses.id===id;V.innerHTML='';
+V.append(el('button','← Tous les cours','lnk',cours),el('h2',`Cours ${ci+1} · ${l.t}`));
+if(ses)V.append(el('button','Reprendre où j’en étais','go',etape),el('button','Recommencer la leçon','lnk',()=>lancer(ci,li)));
+else V.append(el('button',C.fini[id]?'Refaire la leçon':'Commencer','go',()=>lancer(ci,li)));
+(l.rev?c.l.flatMap(x=>x.g):l.g).forEach(g=>V.append(regle(g)));
+V.append(el('h2','Mots et phrases'),el('p','Touche pour écouter.'));l.i.forEach(x=>{V.append(carte(x.k));if(x.a)V.insertAdjacentHTML('beforeend',astuce(x));if(AUSSI[x.k])V.insertAdjacentHTML('beforeend',aussi(AUSSI[x.k]))})}
+// Une séance est une file d’étapes : [type, donnée, niveau]. Une erreur remet l’étape plus loin dans la file.
+function lancer(ci,li){const c=COURS[ci],l=c.l[li],q=[],D=k=>['drill',k];
+if(l.rev){const n=mix([...l.i.map(x=>['ex',x.k,x.p&&Math.random()<.35?2:4]),...mix(c.l.flatMap(x=>x.g).filter(g=>g.q).flatMap(g=>[D(g.q),D(g.q)]))]);q.push(...n,...c.r.map((_,i)=>['dlg',ci+'-'+i]))}
+else{const ks=l.i.map(x=>x.k),fin=[];let av=[];if(l.av)q.push(...mix(l.av).slice(0,4).map(x=>['ex',x.k,Math.random()*2|0]));
+for(let i=0;i<ks.length;i+=2){const p=ks.slice(i,i+2);
+l.g.forEach((g,gi)=>{if(g.at===i||g.at===i+1){q.push(['regle',ci+'-'+li+'-'+gi]);if(g.so){q.push(...Array(4).fill(['son',g.so]));fin.push(...Array(3).fill(['son',g.so]))}if(g.q){q.push(D(g.q),D(g.q),D(g.q));fin.push(D(g.q),D(g.q),D(g.q))}}});
+q.push(...p.map(k=>['neuf',k]),...mix(p).map(k=>['ex',k,0]),...mix(av).map(k=>['ex',k,1]));av=p}
+l.g.forEach((g,gi)=>{if(g.at>=ks.length+ks.length%2){q.push(['regle',ci+'-'+li+'-'+gi]);if(g.q)q.push(D(g.q),D(g.q),D(g.q))}});
+q.push(...av.map(k=>['ex',k,1]),['paires',mix(ks).slice(0,4)],...mix([...ks.map(k=>['ex',k,IT[k].p?2:4]),...fin]),...mix(ks.filter(k=>IT[k].p)).map(k=>['ex',k,4]),...mix(ks.filter(k=>IT[k].p)).map(k=>['ex',k,3]),...(l.av?mix(l.av).slice(0,4).map(x=>['ex',x.k,4]):mix(ks).slice(0,4).map(k=>['ex',k,3])))}
+C.ses={id:ci+'-'+li,q,n:0,bon:0,rate:{}};csave();etape()}
+function repeter(){const d=mix(dus()),reste=mix(connus().filter(k=>!d.includes(k))).sort((a,b)=>C.it[a].n-C.it[b].n);
+const ks=[...d,...reste].slice(0,15),g=COURS.flatMap((c,ci)=>c.l.flatMap((l,li)=>C.fini[ci+'-'+li]?l.g:[])).filter(x=>x.q||x.so).map(x=>x.q?['drill',x.q]:['son',x.so]);
+const q=mix([...ks.map(k=>['ex',k,pick([1,2,3,4,4,4])]),...mix(g).slice(0,5)]);
+C.ses={id:'rep',q,n:0,bon:0,rate:{}};csave();etape()}
+function note(k,bon){const m=C.it[k];if(!m)return;if(!bon)C.it[k]={n:0,d:jour()};else if(m.d<=jour()){const n=Math.min(6,m.n+1);C.it[k]={n,d:jour()+DELAI[n]}}}
+function etape(){const s=C.ses;enCours(true);V.innerHTML='';if(!s.q.length)return bilan();
+const top=el('div','','top'),x=el('button','✕','',()=>s.id==='rep'?cours():apercu(...s.id.split('-').map(Number)));x.setAttribute('aria-label','Quitter, la séance est gardée');
+top.append(x,el('div',`<i style="width:${100*s.n/(s.n+s.q.length)}%"></i>`,'bar'));
+const Z=el('div','','cours');V.append(top,Z);const[t,a,b]=s.q[0];
+const passe=()=>{s.q.shift();s.n++;csave();etape()};
+const juge=(bon,html,son,k)=>{const st=s.q.shift();if(bon){s.n++;s.bon++;if(k&&!s.rate[k])note(k,true)}else{s.q.splice(Math.min(3,s.q.length),0,st);if(k){s.rate[k]=1;note(k,false)}}csave();if(son)say(son);
+const f=el('div','','sheet'+(bon?'':' non')),d=el('div',`<p><b>${bon?pick(['Juste !','Bravo !','C’est ça !']):'Pas encore. On y revient.'}</b></p><p>${html}</p>`),n=el('button','Continuer','go',etape);
+d.append(n);f.append(d);f.setAttribute('role','status');Z.append(f);n.focus({preventScroll:true})};
+if(t==='regle'){const[c,l,g]=a.split('-').map(Number);Z.append(el('p','Règle'),regle(COURS[c].l[l].g[g]),el('button','Compris','go',passe))}
+else if(t==='neuf'){const i=IT[a];let n=0;const rep=el('button','','go',()=>{if(++n===3)return passe();say(a);maj()}),maj=()=>rep.textContent=['Je l’ai dit une fois','Encore : je l’ai dit deux fois','Une dernière : trois fois'][n];maj();
+Z.append(el('p',(i.p?'Nouvelle phrase':'Nouveau mot')+' : écoute, puis répète 3 fois à voix haute.'),el('div',i.e,'emo'),el('div',a,'q ko'),el('div',i.r,'aide'),el('div',i.f,'q fr'),el('div',astuce(i)+aussi(AUSSI[a])));
+const c=el('div','','ch');c.append(el('button','🔊 Écouter','',()=>say(a)),el('button','🐢 Lentement','',()=>say(a,.45)));Z.append(c,rep);say(a)}
+else if(t==='son'){if(!entend())return passe();const o=pick(SONS[a]),bon=pick(o);choix(Z,'Quelle syllabe entends-tu ?',null,o,bon,ok=>juge(ok,`<b class="ko">${bon}</b><br>${ASTSON[a]}`,bon),el('button','🔊 Écouter','go',()=>say(bon)));
+const c=el('div','','ch');c.append(el('button','🐢 Lentement','',()=>say(bon,.45)),el('button','Je ne peux pas écouter','',()=>{muet=true;etape()}));Z.append(c);say(bon)}
+else if(t==='paires')paires(Z,a,passe);
+else if(t==='drill'){const d=DR[a]();choix(Z,'Complète :',d.q,d.o,d.a,ok=>juge(ok,`<b class="ko">${d.q.replace('___',d.a)}</b><br>${d.w}`,d.q.replace('___',d.a).replace('…','')),el('div',d.f,'aide'))}
+else if(t==='dlg'){const[c,n]=a.split('-').map(Number),[q,qf,r,rf,...x]=COURS[c].r[n];Z.append(el('p','Mini-dialogue : que réponds-tu ?'));
+const bu=el('button',`🔊 ${q}`,'bulle ko',()=>say(q));Z.append(bu);say(q);choix(Z,'',null,mix([r,...x]),r,ok=>juge(ok,`<b class="ko">${q}</b> ${qf}<br><b class="ko">${r}</b> ${rf}`,r))}
+else exo(Z,IT[a],b,juge)}
+function choix(Z,titre,q,opts,bon,fin,sous,txt=x=>x){if(titre)Z.append(el('p',titre));if(q)Z.append(el('div',q,'q ko'));if(sous)Z.append(sous);
+const long=opts.some(o=>txt(o).length>11),c=el('div','','ch'+(long?' une':''));
+opts.forEach(o=>{const b=el('button',txt(o),'',()=>{[...c.children].forEach((x,j)=>{x.disabled=true;if(opts[j]===bon)x.classList.add('ok')});if(o!==bon)b.classList.add('ko');fin(o===bon)});c.append(b)});Z.append(c)}
+function leurres(i,champ){const L=[...mix(COURS[i.c].l[i.l].i),...mix(COURS[i.c].l[6].i),...mix(Object.values(IT))].filter(x=>x.p===i.p&&x[champ]!==i[champ]&&x.k!==i.k),r=[];
+for(const x of L)if(!r.some(y=>y.k===x.k||y[champ]===x[champ])&&r.push(x)===(i.p?2:3))break;return mix([i,...r])}
+const ALT={은:'는',는:'은',이:'가',가:'이',이에요:'예요',예요:'이에요'};
+function exo(Z,i,niv,juge){const sol=`<b class="ko">${i.k}</b> <span class="r" style="display:inline">${i.r}</span><br>${i.e} ${i.f}`,fin=ok=>juge(ok,sol+(ok||!i.a?'':'<br>💡 '+i.a),i.k,i.k);
+const aide=()=>{const d=el('div','','aide'),b=el('button','Voir la prononciation','lnk',()=>d.textContent=i.r);d.append(b);return d};
+if(niv===1&&!entend())niv=2;if(niv===4&&sansClavier)niv=i.p?2:3;
+if(niv===0){choix(Z,'Que veut dire :',i.k,leurres(i,'f'),i,fin,aide(),x=>x.e+' '+x.f);say(i.k)}
+else if(niv===1){const son=el('button','🔊 Écouter','go',()=>say(i.k)),non=el('button','Je ne peux pas écouter maintenant','lnk',()=>{muet=true;etape()});
+choix(Z,'Qu’entends-tu ?',null,leurres(i,'k'),i,fin,son,x=>x.k);Z.append(non);say(i.k)}
+else if(niv===2&&i.p){Z.append(el('p','Construis la phrase :'),el('div',i.e+' '+i.f,'q fr'));
+const zone=el('div','','zone'),mots=el('div','','mots'),alt=[...new Set(i.m.map(x=>ALT[x]).filter(Boolean))],pris=[];
+const autre=mix(Object.values(IT).filter(x=>!x.p&&x.c===i.c&&!x.k.includes(' ')&&!i.m.includes(x.k))).slice(0,alt.length>1?0:2-alt.length).map(x=>x.k);
+const ver=el('button','Vérifier','go',()=>{const ok=pris.map(b=>b.textContent).join('|')===i.m.join('|');[...zone.children,...mots.children,ver].forEach(b=>b.disabled=true);fin(ok)});ver.disabled=true;
+mix([...i.m,...alt,...autre]).forEach(m=>{const b=el('button',m,'ko',()=>{const n=pris.indexOf(b);if(n<0){pris.push(b);zone.append(b)}else{pris.splice(n,1);mots.append(b)}ver.disabled=!pris.length});mots.append(b)});
+Z.append(zone,mots,ver)}
+else if(niv===2)choix(Z,'Comment dit-on :',null,leurres(i,'k'),i,fin,el('div',i.e+' '+i.f,'q fr'),x=>x.k);
+else if(niv===4)ecrire(Z,i,juge,sol);
+else{const c=el('div','','ch'),rep=el('div','','aide');Z.append(el('p','Dis-le en coréen à voix haute, puis vérifie :'),el('div',i.e+' '+i.f,'q fr'),rep);
+const r=el('button','Révéler','go',()=>{r.remove();rep.innerHTML=`<div class="q ko" style="color:var(--fg)">${i.k}</div>${i.r}`;say(i.k);c.append(el('button','Correct','ok',()=>{c.remove();fin(true)}),el('button','Faux','ko',()=>{c.remove();fin(false)}))});Z.append(r,c)}}
+// Écriture au clavier coréen : on ignore les espaces et la ponctuation, et 저는 / 네 en tête sont facultatifs
+const net=s=>s.normalize('NFC').replace(/[\s.,!?~…]/g,'');
+function verdict(i,s){const v=net(s),ok=net(i.k);if(v===ok)return'exact';
+if((BON[i.k]||[]).some(x=>net(x)===v)||(i.p&&v&&(v===net(i.k.replace(/^(저는|네,)/,''))||v==='저는'+ok&&/^Je /.test(i.f))))return'autre';return''}
+function ecrire(Z,i,juge,sol){const f=el('form',''),inp=el('input','','saisie'),ver=el('button','Vérifier','go');let fini=false;
+Object.assign(inp,{type:'text',lang:'ko',autocomplete:'off',spellcheck:false,placeholder:'한글'});inp.setAttribute('autocorrect','off');inp.setAttribute('autocapitalize','off');inp.setAttribute('aria-label','Ta réponse en hangeul');inp.setAttribute('enterkeyhint','done');
+f.append(inp,ver);f.onsubmit=e=>{e.preventDefault();if(fini)return;const s=inp.value.trim();if(!net(s)){inp.focus();return}
+if(!/[\uAC00-\uD7A3\u3131-\u318E]/.test(s)){aideC.open=true;info.textContent='Écris en hangeul : passe au clavier coréen avec la touche 🌐.';return}
+fini=true;inp.disabled=ver.disabled=true;inp.blur();const r=verdict(i,s);inp.classList.add(r?'ok':'ko');const p=document.createElement('p');p.textContent='Ta réponse : '+s;
+juge(!!r,(r==='autre'?'Ta version marche aussi. Celle du cours :<br>':r?'':p.outerHTML)+sol+(r||!i.a?'':'<br>💡 '+i.a),i.k,i.k)};
+const info=el('div','','aide'),aideC=el('details','<summary>Pas de clavier coréen ?</summary><p>Sur iPhone : Réglages → Général → Clavier → Claviers → Ajouter un clavier → Coréen. Ensuite, touche 🌐 pour changer de clavier.</p>');
+aideC.append(el('button','Continuer sans clavier pour l’instant','lnk',()=>{sansClavier=true;etape()}));
+Z.append(el('p','Écris en coréen avec ton clavier :'),el('div',i.e+' '+i.f,'q fr'),f,info,aideC);inp.focus({preventScroll:true})}
+function paires(Z,ks,fin){Z.append(el('p','Relie chaque mot à son sens :'));const c=el('div','','ch'),g=mix(ks),d=mix(ks);let sel=null,n=0;
+g.forEach((k,j)=>[[k,k,'ko'],[d[j],IT[d[j]].e+' '+IT[d[j]].f,'fr']].forEach(([id,txt,cote])=>{const b=el('button',txt,'',()=>{if(cote==='ko')say(id);
+if(!sel||sel.cote===cote){if(sel)sel.b.classList.remove('sel');sel={id,cote,b};b.classList.add('sel');return}
+const s=sel;sel=null;s.b.classList.remove('sel');if(s.id===id){[b,s.b].forEach(x=>{x.disabled=true;x.classList.add('ok','vu')});if(++n===ks.length)Z.append(el('button','Continuer','go',fin))}
+else{[b,s.b].forEach(x=>{x.classList.add('ko');setTimeout(()=>x.classList.remove('ko'),500)})}});c.append(b)}));Z.append(c)}
+function bilan(){const s=C.ses,rep=s.id==='rep',rates=Object.keys(s.rate);let suite=null;
+if(!rep){const[c,l]=s.id.split('-').map(Number);C.fini[s.id]=1;COURS[c].l[l].i.forEach(x=>{if(!C.it[x.k])C.it[x.k]=s.rate[x.k]?{n:0,d:jour()}:{n:1,d:jour()+1}});
+suite=l<6?[c,l+1]:COURS[c+1]?[c+1,0]:null}
+C.ses=null;csave();V.append(el('div','잘했어요!','q ko'),el('p',`${rep?'Répétition terminée':'Leçon terminée'} : ${s.bon} bonnes réponses.`));say('잘했어요');V.append(el('div',`<p class="memo"><b>💡 Conseil</b> ${pick(CONSEILS)}</p>`));
+if(rates.length){V.append(el('h2','À retravailler'),el('p','Ces éléments restent dans ta liste à revoir.'));rates.forEach(k=>V.append(carte(k)))}
+if(suite)V.append(el('button',`Suite : ${COURS[suite[0]].l[suite[1]].t}`,'go',()=>apercu(...suite)));
+V.append(el('button',rep?'Répéter encore':'Répéter tout de suite','go',repeter),el('button','Tous les cours','lnk',cours))}
 function tabs(id,list,on){const t=$(id);t.innerHTML='';list.forEach(([label,key,fn])=>t.append(el('button',label,key===on?'on':'',fn)))}
-function mode(m){clearTimeout(timer);const d=m==='dessin';
-tabs('modes',[['Lecture','lecture',()=>mode('lecture')],['Dessin','dessin',()=>mode('dessin')],['Mots','mots',()=>mode('mots')],['Fiche','fiche',()=>mode('fiche')]],m);$('intro').style.display=m==='lecture'?'':'none';
+function mode(m){scrollTo(0,0);clearTimeout(timer);const d=m==='dessin';
+try{localStorage.setItem('hangeul-onglet',m)}catch(e){}enCours(false);
+tabs('modes',[['Apprendre','apprendre',()=>mode('apprendre')],['Lecture','lecture',()=>mode('lecture')],['Dessin','dessin',()=>mode('dessin')],['Mots','mots',()=>mode('mots')],['Fiche','fiche',()=>mode('fiche')]],m);$('intro').style.display=m==='lecture'?'':'none';
 const r=m==='lecture';$('nav').style.display=r?'':'none';$('foot').style.display=r?'':'none';$('levels').style.display=d?'':'none';
-if(d)setLevel(level);else if(r)lesson(cur);else if(m==='mots')words();else fiche()}
+if(m==='apprendre')cours();else if(d)setLevel(level);else if(r)lesson(cur);else if(m==='mots')words();else fiche()}
 function setLevel(l){level=l;prev='';tabs('levels',[['Niveau 1 : lettres','lettre',()=>setLevel('lettre')],['Niveau 2 : syllabes','syllabe',()=>setLevel('syllabe')],['Niveau 3 : mots','mots',()=>setLevel('mots')]],l);if(l==='mots')writeWord();else next()}
-if(S.u>4)S.u=4;foot();mode('lecture');
+try{navigator.storage.persist().catch(()=>{})}catch(e){}
+if(S.u>4)S.u=4;foot();let onglet;try{onglet=localStorage.getItem('hangeul-onglet')}catch(e){}
+mode(['apprendre','lecture','dessin','mots','fiche'].includes(onglet)?onglet:'apprendre');
 </script></body></html>
